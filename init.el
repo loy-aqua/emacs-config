@@ -62,17 +62,33 @@
 ;; Change this if you prefer another font.
 (set-face-attribute 'default nil
                     :font "Monaspace Radon"
-                    :height 150)
+                    :height 150)(when (display-graphic-p)
+  ;; English / code
+  (set-face-attribute 'default nil
+                      :family "Monaspace Radon"
+                      :height 150
+                      :weight 'regular)
+
+  ;; Chinese
+  (dolist (charset '(han cjk-misc bopomofo kana))
+    (set-fontset-font t charset
+                      (font-spec :family "PingFang SC")))
+
+  ;; Symbols and emoji
+  (set-fontset-font t 'symbol
+                    (font-spec :family "Apple Symbols"))
+  (set-fontset-font t 'emoji
+                    (font-spec :family "Apple Color Emoji")))
 
 ;; Theme.
-(use-package doom-themes
+(use-package leuven-theme
   :config
-  (load-theme 'doom-one t))
+  (load-theme 'leuven t))
 
 ;; Better modeline.
-(use-package doom-modeline
-  :init
-  (doom-modeline-mode 1))
+;;(use-package doom-modeline
+;;  :init
+;;  (doom-modeline-mode 1))
 
 ;; Helpful key hints.
 (use-package which-key

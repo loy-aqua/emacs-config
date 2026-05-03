@@ -17,6 +17,7 @@ elpa/
 straight/
 quelpa/
 eln-cache/
+tree-sitter/
 
 # Sensitive files
 .authinfo
@@ -26,6 +27,9 @@ authinfo.gpg
 secrets.el
 private.el
 local.el
+history
+places
+recentf
 
 # macOS
 .DS_Store
