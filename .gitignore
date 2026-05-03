@@ -1,0 +1,31 @@
+# Emacs generated files
+*~
+\#*\#
+.#*
+*.elc
+
+# Auto-save and backup files
+auto-save-list/
+backup/
+backups/
+
+# Custom local settings
+custom.el
+
+# Package directories
+elpa/
+straight/
+quelpa/
+eln-cache/
+
+# Sensitive files
+.authinfo
+.authinfo.gpg
+authinfo
+authinfo.gpg
+secrets.el
+private.el
+local.el
+
+# macOS
+.DS_Store
